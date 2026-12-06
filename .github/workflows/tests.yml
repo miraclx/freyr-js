@@ -26,6 +26,24 @@ jobs:
         rm -rf node_modules
         npm ci
 
+  minimum-node:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Set up minimum supported Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 18.x
+
+    - name: Install Dependencies
+      run: npm ci
+
+    - name: Check CLI starts
+      run: node cli.js --version
+
   fmt:
     runs-on: ubuntu-latest
 
